@@ -1236,12 +1236,9 @@ for (const mode of ['light', 'dark']) {
   await writeFile(path.join(cardsDir, `footer-${mode}.svg`), await renderFooter(mode, theme), 'utf8');
 }
 
-// Helper for <picture> tag in README.md
+// Helper for single-line <picture> tag so GitHub CommonMark never splits <picture> inside inline <a> tags
 function pictureTag(base, alt, width) {
-  return `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${base}-dark.svg">
-  <img alt="${esc(alt)}" src="profile/cards/${base}-light.svg" width="${width}">
-</picture>`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${base}-dark.svg"><img alt="${esc(alt)}" src="profile/cards/${base}-light.svg" width="${width}"></picture>`;
 }
 
 const textProjectsList = config.projects
@@ -1257,33 +1254,42 @@ const textLinksList = config.links.map((l) => `[${l.label} (${l.handle})](${l.ur
 const textStackList = config.stack.map((s) => s.name).join(' · ');
 
 const readme = `<div align="center">
-
-${pictureTag('header', `${config.shortName} — ${config.role}`, '100%')}
-
-${pictureTag('about', 'About — git log graph', '100%')}
-
-${pictureTag('stack', 'Stack & Tools', '100%')}
-
-${pictureTag('stats', 'GitHub Stats', '49%')}
-${pictureTag('languages', 'Top Languages', '49%')}
-
-${pictureTag('streak', 'Contribution Streak', '100%')}
-
-${pictureTag('projects-heading', 'Featured Projects', '100%')}
-
-<a href="${config.projects[0].url}">${pictureTag('project-1', config.projects[0].name, '49%')}</a>
-<a href="${config.projects[1].url}">${pictureTag('project-2', config.projects[1].name, '49%')}</a>
-
-<a href="${config.projects[2].url}">${pictureTag('project-3', config.projects[2].name, '49%')}</a>
-<a href="${config.projects[3].url}">${pictureTag('project-4', config.projects[3].name, '49%')}</a>
-
-<a href="${config.links[0].url}">${pictureTag('link-1', config.links[0].label, '23%')}</a>
-<a href="${config.links[1].url}">${pictureTag('link-2', config.links[1].label, '23%')}</a>
-<a href="${config.links[2].url}">${pictureTag('link-3', config.links[2].label, '23%')}</a>
-<a href="${config.links[3].url}">${pictureTag('link-4', config.links[3].label, '23%')}</a>
-
-${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
-
+<p align="center">
+  ${pictureTag('header', `${config.shortName} — ${config.role}`, '100%')}
+</p>
+<p align="center">
+  ${pictureTag('about', 'About — git log graph', '100%')}
+</p>
+<p align="center">
+  ${pictureTag('stack', 'Stack & Tools', '100%')}
+</p>
+<p align="center">
+  ${pictureTag('stats', 'GitHub Stats', '49%')}
+  ${pictureTag('languages', 'Top Languages', '49%')}
+</p>
+<p align="center">
+  ${pictureTag('streak', 'Contribution Streak', '100%')}
+</p>
+<p align="center">
+  ${pictureTag('projects-heading', 'Featured Projects', '100%')}
+</p>
+<p align="center">
+  <a href="${config.projects[0].url}">${pictureTag('project-1', config.projects[0].name, '49%')}</a>
+  <a href="${config.projects[1].url}">${pictureTag('project-2', config.projects[1].name, '49%')}</a>
+</p>
+<p align="center">
+  <a href="${config.projects[2].url}">${pictureTag('project-3', config.projects[2].name, '49%')}</a>
+  <a href="${config.projects[3].url}">${pictureTag('project-4', config.projects[3].name, '49%')}</a>
+</p>
+<p align="center">
+  <a href="${config.links[0].url}">${pictureTag('link-1', config.links[0].label, '23%')}</a>
+  <a href="${config.links[1].url}">${pictureTag('link-2', config.links[1].label, '23%')}</a>
+  <a href="${config.links[2].url}">${pictureTag('link-3', config.links[2].label, '23%')}</a>
+  <a href="${config.links[3].url}">${pictureTag('link-4', config.links[3].label, '23%')}</a>
+</p>
+<p align="center">
+  ${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
+</p>
 </div>
 
 <details>
