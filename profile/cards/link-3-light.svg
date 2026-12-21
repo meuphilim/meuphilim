@@ -9,14 +9,16 @@
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
     }
-    .lk{animation:lIn 10s ease-in-out infinite;}
-  @keyframes lIn{0%{opacity:0.35;} 3.6%{opacity:0.35;} 11.6%{opacity:1;} 86%{opacity:1;} 95%{opacity:0.35;} 100%{opacity:0.35;}}
+    .lk{animation:lIn 1.4s ease-out 0.24s 1 both;}
+  @keyframes lIn{0%{opacity:0.25;} 100%{opacity:1;}}
+  .lk-icon{animation:lkBreath 7.7s ease-in-out 1.4s infinite;}
+  @keyframes lkBreath{0%,100%{opacity:1;} 50%{opacity:0.75;}}
   </style>
   <rect x="0.75" y="0.75" width="298.5" height="82.5" rx="14" fill="#F6FBF7" stroke="#D2E5D8" stroke-width="1.5"/>
   
     <g class="lk">
       <rect x="18" y="18" width="48" height="48" rx="10" fill="#E4EFE7" stroke="#D2E5D8" stroke-width="1"/>
-      <g transform="translate(30, 30)"><g transform="scale(1.0000)" fill="none" stroke="#16A34A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <g class="lk-icon" transform="translate(30, 30)"><g transform="scale(1.0000)" fill="none" stroke="#16A34A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="3" width="18" height="18" rx="4"/>
       <line x1="8" y1="10.5" x2="8" y2="16.5"/>
       <circle cx="8" cy="7.5" r="0.6" fill="#16A34A"/>

@@ -9,12 +9,14 @@
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
     }
-    .dot{animation:dPulse 10s ease-in-out infinite;}
-  @keyframes dPulse{0%{opacity:0.4;} 15%{opacity:1;} 85%{opacity:1;} 95%{opacity:0.4;} 100%{opacity:0.4;}}
+    .ph-in{animation:phIn 1.4s ease-out 1 forwards;}
+  @keyframes phIn{0%{opacity:0.25;} 100%{opacity:1;}}
+  .dot{animation:dPulse 4.7s ease-in-out infinite;}
+  @keyframes dPulse{0%,100%{opacity:1;} 50%{opacity:0.65;}}
   </style>
   <rect x="0.75" y="0.75" width="1278.5" height="74.5" rx="14" fill="#F6FBF7" stroke="#D2E5D8" stroke-width="1.5"/>
   
-    <g transform="translate(40, 29)">
+    <g class="ph-in" transform="translate(40, 29)">
       <rect class="dot" x="0" y="3" width="12" height="12" rx="3" fill="#16A34A"/>
       <rect class="dot" x="16" y="3" width="12" height="12" rx="3" fill="#E85D04"/>
       <text x="42" y="15" font-size="16" font-weight="700" letter-spacing="0.08em" fill="#101A13">FEATURED PROJECTS</text>

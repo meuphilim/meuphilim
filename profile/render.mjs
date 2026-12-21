@@ -162,9 +162,9 @@ const PIXEL_FONT = {
   '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
   '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
   '9': ['01110', '10001', '10001', '01111', '00001', '00001', '01110'],
-  ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
+  ' ': ['00', '00', '00', '00', '00', '00', '00'],
   '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
-  '.': ['00000', '00000', '00000', '00000', '00000', '01100', '01100'],
+  '.': ['00', '00', '00', '00', '00', '11', '11'],
 };
 
 // Icon helper: uses simple-icons, or clean line SVG fallback
@@ -432,7 +432,7 @@ function cardHeader(x, y, label, theme, accentColor) {
 async function renderHeader(mode, theme) {
   const W = 1280;
   const H = 420;
-  const name = config.shortName.toUpperCase().slice(0, 8);
+  const name = (config.fullName || config.shortName || 'PHILIM').toUpperCase();
   const role = truncate(config.role, 54);
   const company = truncate(config.company || '', 40);
   const locationLine = `${config.location}${config.timezone ? ` · ${config.timezone}` : ''}`;
@@ -481,23 +481,57 @@ async function renderHeader(mode, theme) {
   // Right: pixel-font name grid batched into <path>s
   const rightX = pX + pSize + 64;
   const rightW = W - rightX - 48;
-  const nameCols = name.length * 6 - 1;
-  const gridCols = Math.max(nameCols + 4, 39);
-  const gridRows = 11;
-  const gCell = 15;
-  const gGap = 4;
-  const gStep = gCell + gGap;
-  const actualCols = Math.min(gridCols, Math.floor((rightW + gGap) / gStep));
-  const startCol = Math.max(0, Math.floor((actualCols - nameCols) / 2));
-  const startRow = 2;
 
-  const litSet = new Set();
+  let cursorCol = 0;
+  const charMeta = [];
   for (let i = 0; i < name.length; i++) {
     const glyph = PIXEL_FONT[name[i]] || PIXEL_FONT[' '];
+    const w = glyph[0].length;
+    charMeta.push({ ch: name[i], glyph, start: cursorCol, width: w, idx: i });
+    cursorCol += w + (i < name.length - 1 ? 1 : 0);
+  }
+  const nameCols = cursorCol;
+
+  const gCell = 9.1;
+  const gGap = 2;
+  const gStep = gCell + gGap;
+  const maxCols = Math.floor((rightW + gGap) / gStep);
+  const hasCursor = maxCols >= nameCols + 5;
+  const actualCols = hasCursor ? Math.min(maxCols, nameCols + 5) : Math.min(maxCols, nameCols + 2);
+  const gridRows = 15;
+  const startCol = hasCursor ? 1 : Math.max(0, Math.floor((actualCols - nameCols) / 2));
+  const startRow = 4;
+
+  const accentStartIdx = name.endsWith('IM') ? name.length - 2 : Math.ceil(name.length * 0.65);
+  const litMap = new Map();
+  for (const cm of charMeta) {
+    const isAccent = cm.idx >= accentStartIdx;
     for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < 5; c++) {
-        if (glyph[r][c] === '1') {
-          litSet.add(`${startCol + i * 6 + c},${startRow + r}`);
+      for (let c = 0; c < cm.width; c++) {
+        if (cm.glyph[r][c] === '1') {
+          litMap.set(`${startCol + cm.start + c},${startRow + r}`, isAccent);
+        }
+      }
+    }
+  }
+
+  const cursorSet = new Set();
+  if (hasCursor) {
+    const cursorStartCol = startCol + nameCols + 1;
+    for (let r = 0; r < 7; r++) {
+      cursorSet.add(`${cursorStartCol},${startRow + r}`);
+      cursorSet.add(`${cursorStartCol + 1},${startRow + r}`);
+    }
+  }
+
+  const haloSet = new Set();
+  for (const key of [...litMap.keys(), ...cursorSet]) {
+    const [kc, kr] = key.split(',').map(Number);
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        const nk = `${kc + dc},${kr + dr}`;
+        if (!litMap.has(nk) && !cursorSet.has(nk)) {
+          haloSet.add(nk);
         }
       }
     }
@@ -505,72 +539,97 @@ async function renderHeader(mode, theme) {
 
   const rand = seededRand(4213);
   const gridItems = [];
-  const gX = rightX;
-  const gY = 74;
+  const gridW = actualCols * gStep - gGap;
+  const gX = Number((rightX + (rightW - gridW) / 2).toFixed(1));
+  const gY = 86;
   for (let r = 0; r < gridRows; r++) {
     for (let c = 0; c < actualCols; c++) {
       const key = `${c},${r}`;
-      const isLit = litSet.has(key);
       const px = gX + c * gStep;
       const py = gY + r * gStep;
-      if (isLit) {
+      if (litMap.has(key)) {
         const colNorm = Math.min(9, Math.floor((c / actualCols) * 10));
-        const color = c < actualCols * 0.62 ? theme.accentAlt : theme.accent;
+        const color = litMap.get(key) ? theme.accent : theme.accentAlt;
         gridItems.push({
           x: px,
           y: py,
           w: gCell,
           h: gCell,
-          r: 3.5,
+          r: 2.2,
           fill: color,
           cls: `n${colNorm}`,
           extra: glowAttr,
+        });
+      } else if (cursorSet.has(key)) {
+        gridItems.push({
+          x: px,
+          y: py,
+          w: gCell,
+          h: gCell,
+          r: 2.2,
+          fill: theme.accent,
+          cls: 'nc',
+          extra: glowAttr,
+        });
+      } else if (haloSet.has(key)) {
+        gridItems.push({
+          x: px,
+          y: py,
+          w: gCell,
+          h: gCell,
+          r: 2.2,
+          fill: theme.squares[0],
+          cls: 'bgh',
         });
       } else {
         const rv = rand();
         const bgColor = rv < 0.72 ? theme.squares[0] : rv < 0.9 ? theme.squares[1] : theme.squares[2];
         const cls = rv < 0.72 ? 'bg0' : 'bg1';
-        gridItems.push({ x: px, y: py, w: gCell, h: gCell, r: 3.5, fill: bgColor, cls });
+        gridItems.push({ x: px, y: py, w: gCell, h: gCell, r: 2.2, fill: bgColor, cls });
       }
     }
   }
 
   const portraitAnimRules = [];
   for (let i = 0; i < 9; i++) {
-    const start = (i * 1.6).toFixed(1);
-    const end = (i * 1.6 + 5).toFixed(1);
+    const start = (i * 5).toFixed(1);
+    const end = Math.min(100, i * 5 + 45).toFixed(1);
     portraitAnimRules.push(
-      `.p${i}{animation:pPop_${i} 12s ease-in-out infinite;}
-      @keyframes pPop_${i}{0%{opacity:0.12;} ${start}%{opacity:0.12;} ${end}%{opacity:1;} 86%{opacity:1;} 95%{opacity:0.12;} 100%{opacity:0.12;}}`
+      `.p${i}{animation:pPop_${i} 1.6s ease-out 1 forwards;}
+      @keyframes pPop_${i}{0%{opacity:0.12;} ${start}%{opacity:0.12;} ${end}%{opacity:1;} 100%{opacity:1;}}`
     );
   }
 
   const nameAnimRules = [];
   for (let i = 0; i < 10; i++) {
-    const s = (4 + i * 1.8).toFixed(1);
-    const e = (4 + i * 1.8 + 4).toFixed(1);
-    const sw1 = (42 + i * 1.8).toFixed(1);
-    const sw2 = (44.5 + i * 1.8).toFixed(1);
-    const sw3 = (48 + i * 1.8).toFixed(1);
+    const s = (i * 5).toFixed(1);
+    const e = Math.min(100, i * 5 + 40).toFixed(1);
+    const sw1 = (80 + i * 1.1).toFixed(1);
+    const sw2 = (83 + i * 1.1).toFixed(1);
+    const sw3 = (87 + i * 1.1).toFixed(1);
     nameAnimRules.push(
-      `.n${i}{animation:nLit_${i} 12s ease-in-out infinite;}
-      @keyframes nLit_${i}{0%{opacity:0.15;} ${s}%{opacity:0.15;} ${e}%{opacity:1;filter:brightness(1);} ${sw1}%{opacity:1;filter:brightness(1);} ${sw2}%{opacity:1;filter:brightness(1.45);} ${sw3}%{opacity:1;filter:brightness(1);} 86%{opacity:1;} 95%{opacity:0.15;} 100%{opacity:0.15;}}`
+      `.n${i}{animation:nIn_${i} 1.6s ease-out 1 forwards, nSweep_${i} 14s ease-in-out 2s infinite;}
+      @keyframes nIn_${i}{0%{opacity:0.15;} ${s}%{opacity:0.15;} ${e}%{opacity:1;} 100%{opacity:1;}}
+      @keyframes nSweep_${i}{0%,${sw1}%{opacity:1;filter:brightness(1);} ${sw2}%{opacity:1;filter:brightness(1.45);} ${sw3}%,100%{opacity:1;filter:brightness(1);}}`
     );
   }
 
   const extraCss = `
     .pb{opacity:0.75;}
+    .bgh{opacity:0.28;}
     .bg0{opacity:0.65;}
     .bg1{opacity:0.42;}
-    .hdr-text{animation:hFade 12s ease-in-out infinite;}
-    @keyframes hFade{0%{opacity:0.25;} 10%{opacity:0.25;} 22%{opacity:1;} 86%{opacity:1;} 95%{opacity:0.25;} 100%{opacity:0.25;}}
+    .nc{animation:curBlink 1.15s steps(2, start) 1.6s infinite;}
+    @keyframes curBlink{0%,49%{opacity:1;} 50%,100%{opacity:0.18;}}
+    .hdr-text{animation:hFade 1.5s ease-out 1 forwards;}
+    @keyframes hFade{0%{opacity:0.2;} 100%{opacity:1;}}
     ${portraitAnimRules.join('\n')}
     ${nameAnimRules.join('\n')}
   `;
 
-  const infoY = gY + gridRows * gStep + 28;
+  const infoY = 328;
   const companyBadge = company
-    ? `<g transform="translate(${W - 48}, 36)">
+    ? `<g transform="translate(${W - 48}, 40)">
         <text x="0" y="10" text-anchor="end" font-size="12.5" font-weight="700" fill="${theme.muted}">⚡ ${esc(company)}</text>
       </g>`
     : '';
@@ -582,7 +641,7 @@ async function renderHeader(mode, theme) {
       <rect x="${pX - 10}" y="${pY - 10}" width="${pSize + 20}" height="${pSize + 20}" rx="12" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.5"/>
       ${batchRoundedRects(portraitItems)}
     </g>
-    <g transform="translate(${rightX}, 36)">
+    <g transform="translate(${rightX}, 40)">
       <rect x="0" y="0" width="10" height="10" rx="2" fill="${theme.accentAlt}"/>
       <rect x="14" y="0" width="10" height="10" rx="2" fill="${theme.accent}"/>
       <text x="34" y="10" font-size="13" font-weight="700" fill="${theme.muted}">${esc(tag)}</text>
@@ -634,11 +693,11 @@ async function renderAbout(mode, theme) {
       const dotColor = isHead ? theme.accent : theme.accentAlt;
       const msg = truncate(c.message, isHead ? 54 : 68);
       const headTag = isHead
-        ? `<text x="190" y="${y + 5}" font-size="13.5" font-weight="700" fill="${theme.accent}">(HEAD -&gt; main)</text>`
+        ? `<text class="head-glow" x="190" y="${y + 5}" font-size="13.5" font-weight="700" fill="${theme.accent}">(HEAD -&gt; main)</text>`
         : '';
       const msgX = isHead ? 330 : 190;
       return `<g class="c${i}">
-        <rect x="${lineX - 7}" y="${y - 7}" width="14" height="14" rx="3" fill="${dotColor}" stroke="${theme.card}" stroke-width="2"${isHead ? glowAttr : ''}/>
+        <rect${isHead ? ' class="head-glow"' : ''} x="${lineX - 7}" y="${y - 7}" width="14" height="14" rx="3" fill="${dotColor}" stroke="${theme.card}" stroke-width="2"${isHead ? glowAttr : ''}/>
         <text x="96" y="${y + 5}" font-size="14" font-weight="700" fill="${isHead ? theme.accent : theme.accentAlt}">${hash}</text>
         ${headTag}
         <text x="${msgX}" y="${y + 5}" font-size="15.5" font-weight="400" fill="${theme.text}">${esc(msg)}</text>
@@ -650,16 +709,18 @@ async function renderAbout(mode, theme) {
   const railLen = (commits.length - 1) * rowH;
   const animRules = commits
     .map((_, i) => {
-      const s = (4 + i * 5).toFixed(1);
-      const e = (4 + i * 5 + 5).toFixed(1);
-      return `.c${i}{animation:cIn_${i} 12s ease-in-out infinite;}
-      @keyframes cIn_${i}{0%{opacity:0;transform:translateX(-10px);} ${s}%{opacity:0;transform:translateX(-10px);} ${e}%{opacity:1;transform:translateX(0);} 86%{opacity:1;transform:translateX(0);} 95%{opacity:0;} 100%{opacity:0;}}`;
+      const s = (i * 15).toFixed(1);
+      const e = Math.min(100, i * 15 + 45).toFixed(1);
+      return `.c${i}{animation:cIn_${i} 1.6s ease-out 1 forwards;}
+      @keyframes cIn_${i}{0%{opacity:0;transform:translateX(-10px);} ${s}%{opacity:0;transform:translateX(-10px);} ${e}%{opacity:1;transform:translateX(0);} 100%{opacity:1;transform:translateX(0);}}`;
     })
     .join('\n');
 
   const extraCss = `
-    .rail{stroke-dasharray:${railLen};stroke-dashoffset:0;animation:railDraw 12s ease-in-out infinite;}
-    @keyframes railDraw{0%{stroke-dashoffset:${railLen};} 22%{stroke-dashoffset:0;} 86%{stroke-dashoffset:0;} 95%{stroke-dashoffset:${railLen};} 100%{stroke-dashoffset:${railLen};}}
+    .rail{stroke-dasharray:${railLen};stroke-dashoffset:${railLen};animation:railDraw 1.5s ease-out 1 forwards;}
+    @keyframes railDraw{0%{stroke-dashoffset:${railLen};} 100%{stroke-dashoffset:0;}}
+    .head-glow{animation:headBreath 5.3s ease-in-out 1.8s infinite;}
+    @keyframes headBreath{0%,100%{opacity:1;filter:brightness(1);} 50%{opacity:0.78;filter:brightness(1.3);}}
     ${animRules}
   `;
 
@@ -707,7 +768,7 @@ async function renderStack(mode, theme) {
       return `<g transform="translate(${x}, ${y})">
         <g class="t${i}">
           <rect x="0" y="0" width="${tileW}" height="${tileH}" rx="10" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
-          <rect x="${tileW - 14}" y="8" width="6" height="6" rx="1.5" fill="${iconColor}" opacity="0.8"/>
+          <rect class="t-dot" x="${tileW - 14}" y="8" width="6" height="6" rx="1.5" fill="${iconColor}" opacity="0.8"/>
           <g transform="translate(${(tileW - 32) / 2}, 19)">${iconG}</g>
           <text x="${tileW / 2}" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="${theme.text}">${esc(label)}</text>
         </g>
@@ -717,12 +778,12 @@ async function renderStack(mode, theme) {
 
   const animRules = items
     .map((_, i) => {
-      const s = (2 + i * 1.4).toFixed(1);
-      const e = (2 + i * 1.4 + 4.5).toFixed(1);
-      return `.t${i}{animation:tFlip_${i} 12s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
-      @keyframes tFlip_${i}{0%{opacity:0;transform:scaleY(0.1);} ${s}%{opacity:0;transform:scaleY(0.1);} ${e}%{opacity:1;transform:scaleY(1);} 86%{opacity:1;transform:scaleY(1);} 95%{opacity:0;transform:scaleY(0.1);} 100%{opacity:0;transform:scaleY(0.1);}}`;
+      const s = (i * 3.5).toFixed(1);
+      const e = Math.min(100, i * 3.5 + 35).toFixed(1);
+      return `.t${i}{animation:tFlip_${i} 1.8s ease-out 1 forwards;transform-box:fill-box;transform-origin:center;}
+      @keyframes tFlip_${i}{0%{opacity:0;transform:scaleY(0.1);} ${s}%{opacity:0;transform:scaleY(0.1);} ${e}%{opacity:1;transform:scaleY(1);} 100%{opacity:1;transform:scaleY(1);}}`;
     })
-    .join('\n');
+    .join('\n') + `\n.t-dot{animation:tDotBreath 6.7s ease-in-out 2s infinite;}\n@keyframes tDotBreath{0%,100%{opacity:0.85;} 50%{opacity:0.45;}}`;
 
   const textAll = 'Stack & Tools' + items.map((t) => truncate(t.name, 14)).join('');
   const body = `
@@ -782,7 +843,7 @@ async function renderStats(mode, theme) {
             ? theme.squares[Math.min(3, 1 + Math.floor((b / count) * 3))]
             : theme.squares[Math.min(4, 3 + (b % 2))];
         blocks.push(
-          `<rect class="b${i}_${b}" x="${cx}" y="${by}" width="${blockW}" height="${blockH}" rx="4" fill="${shade}" stroke="${theme.card}" stroke-width="0.5"${isTop ? glowAttr : ''}/>`
+          `<rect class="b${i}_${b}${isTop ? ' b-top' : ''}" x="${cx}" y="${by}" width="${blockW}" height="${blockH}" rx="4" fill="${shade}" stroke="${theme.card}" stroke-width="0.5"${isTop ? glowAttr : ''}/>`
         );
       }
       const valY = baseY - count * (blockH + blockGap) - 10;
@@ -798,19 +859,24 @@ async function renderStats(mode, theme) {
   metrics.forEach((m, i) => {
     const count = m.value === 0 ? 1 : Math.max(1, Math.min(maxBlocks, Math.round((Math.log10(m.value + 1) / logMax) * maxBlocks)));
     for (let b = 0; b < count; b++) {
-      const s = (2 + i * 2 + b * 1.1).toFixed(1);
-      const e = (2 + i * 2 + b * 1.1 + 3.5).toFixed(1);
+      const s = (i * 8 + b * 5).toFixed(1);
+      const e = Math.min(100, i * 8 + b * 5 + 32).toFixed(1);
       animRules.push(
-        `.b${i}_${b}{animation:drop_${i}_${b} 11s ease-out infinite;}
-        @keyframes drop_${i}_${b}{0%{opacity:0;transform:translateY(-28px);} ${s}%{opacity:0;transform:translateY(-28px);} ${e}%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}`
+        `.b${i}_${b}{animation:drop_${i}_${b} 1.8s ease-out 1 forwards;}
+        @keyframes drop_${i}_${b}{0%{opacity:0;transform:translateY(-24px);} ${s}%{opacity:0;transform:translateY(-24px);} ${e}%{opacity:1;transform:translateY(0);} 100%{opacity:1;transform:translateY(0);}}`
       );
     }
-    const vs = (10 + i * 2).toFixed(1);
+    const vs = Math.min(70, 35 + i * 8).toFixed(1);
+    const ve = Math.min(100, Number(vs) + 25).toFixed(1);
     animRules.push(
-      `.v${i}{animation:vPop_${i} 11s ease-in-out infinite;}
-      @keyframes vPop_${i}{0%{opacity:0;} ${vs}%{opacity:0;} ${(Number(vs) + 4).toFixed(1)}%{opacity:1;} 86%{opacity:1;} 95%{opacity:0;} 100%{opacity:0;}}`
+      `.v${i}{animation:vPop_${i} 1.8s ease-out 1 forwards;}
+      @keyframes vPop_${i}{0%{opacity:0;} ${vs}%{opacity:0;} ${ve}%{opacity:1;} 100%{opacity:1;}}`
     );
   });
+  animRules.push(
+    `.b-top{animation:topBreath 7.1s ease-in-out 2s infinite;}
+    @keyframes topBreath{0%,100%{filter:brightness(1);} 50%{filter:brightness(1.22);}}`
+  );
 
   const textAll = 'Stats (log scale)Sample data' + metrics.map((m) => `${m.label}${m.value}`).join('');
   const body = `
@@ -876,7 +942,7 @@ async function renderLanguages(mode, theme) {
     .map((l, i) => {
       const ly = gY + 18 + i * 33;
       return `<g transform="translate(${legX}, ${ly})">
-        <rect x="0" y="-10" width="14" height="14" rx="3" fill="${l.color}"/>
+        <rect class="lang-dot" x="0" y="-10" width="14" height="14" rx="3" fill="${l.color}"/>
         <text x="24" y="2" font-size="14" font-weight="700" fill="${theme.text}">${esc(truncate(l.name, 16))}</text>
         <text x="${W - legX - 36}" y="2" text-anchor="end" font-size="14" font-weight="700" fill="${theme.muted}">${l.pct}%</text>
       </g>`;
@@ -884,11 +950,11 @@ async function renderLanguages(mode, theme) {
     .join('');
 
   const animRules = Array.from({ length: 20 }, (_, i) => {
-    const s = (1.5 + i * 1.1).toFixed(1);
-    const e = (1.5 + i * 1.1 + 3.2).toFixed(1);
-    return `.l${i}{animation:wFill_${i} 12s ease-out infinite;}
-    @keyframes wFill_${i}{0%{opacity:0.12;transform:scale(0.6);transform-box:fill-box;transform-origin:center;} ${s}%{opacity:0.12;transform:scale(0.6);} ${e}%{opacity:1;transform:scale(1);} 86%{opacity:1;transform:scale(1);} 95%{opacity:0.12;} 100%{opacity:0.12;}}`;
-  }).join('\n');
+    const s = (i * 3.2).toFixed(1);
+    const e = Math.min(100, i * 3.2 + 30).toFixed(1);
+    return `.l${i}{animation:wFill_${i} 1.9s ease-out 1 forwards;transform-box:fill-box;transform-origin:center;}
+    @keyframes wFill_${i}{0%{opacity:0.12;transform:scale(0.6);} ${s}%{opacity:0.12;transform:scale(0.6);} ${e}%{opacity:1;transform:scale(1);} 100%{opacity:1;transform:scale(1);}}`;
+  }).join('\n') + `\n.lang-dot{animation:langBreath 8.3s ease-in-out 2s infinite;}\n@keyframes langBreath{0%,100%{opacity:1;} 50%{opacity:0.72;}}`;
 
   const textAll = 'Languages (1% / square)Sample data' + top.map((l) => `${truncate(l.name, 16)}${l.pct}%`).join('');
   const body = `
@@ -969,11 +1035,11 @@ async function renderStreak(mode, theme) {
 
   const statX = gX + Math.max(53, weeks.length) * step + 36;
   const statW = W - statX - 40;
-  const statBox = (y, label, val, sub, color) => `<g transform="translate(${statX}, ${y})">
+  const statBox = (y, label, val, sub, color, extraCls = '') => `<g transform="translate(${statX}, ${y})">
     <rect x="0" y="0" width="${statW}" height="58" rx="9" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
-    <rect x="0" y="10" width="4" height="38" rx="2" fill="${color}"/>
+    <rect${extraCls ? ` class="${extraCls}"` : ''} x="0" y="10" width="4" height="38" rx="2" fill="${color}"/>
     <text x="16" y="26" font-size="11.5" font-weight="700" fill="${theme.muted}">${esc(label)}</text>
-    <text x="16" y="47" font-size="19" font-weight="700" fill="${theme.text}">${esc(val)}</text>
+    <text${extraCls ? ` class="${extraCls}"` : ''} x="16" y="47" font-size="19" font-weight="700" fill="${theme.text}">${esc(val)}</text>
     ${sub ? `<text x="${statW - 14}" y="44" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${esc(sub)}</text>` : ''}
   </g>`;
 
@@ -981,11 +1047,11 @@ async function renderStreak(mode, theme) {
   const currentDates = current.start && current.end ? `${current.start} → ${current.end}` : '—';
 
   const animRules = Array.from({ length: 15 }, (_, i) => {
-    const s = (8 + i * 1.4).toFixed(1);
-    const e = (8 + i * 1.4 + 3.5).toFixed(1);
-    return `.st${i}{animation:stLit_${i} 12s ease-in-out infinite;}
-    @keyframes stLit_${i}{0%{fill:${theme.squares[2]};opacity:0.75;} ${s}%{fill:${theme.squares[2]};opacity:0.75;} ${e}%{fill:${theme.accent};opacity:1;} 86%{fill:${theme.accent};opacity:1;} 95%{fill:${theme.squares[2]};opacity:0.75;} 100%{fill:${theme.squares[2]};opacity:0.75;}}`;
-  }).join('\n');
+    const s = (i * 4).toFixed(1);
+    const e = Math.min(100, i * 4 + 35).toFixed(1);
+    return `.st${i}{animation:stLit_${i} 2.0s ease-out 1 forwards, stBreath 5.9s ease-in-out 2.2s infinite;}
+    @keyframes stLit_${i}{0%{fill:${theme.squares[2]};opacity:0.75;} ${s}%{fill:${theme.squares[2]};opacity:0.75;} ${e}%{fill:${theme.accent};opacity:1;} 100%{fill:${theme.accent};opacity:1;}}`;
+  }).join('\n') + `\n@keyframes stBreath{0%,100%{opacity:1;filter:brightness(1);} 50%{opacity:0.82;filter:brightness(1.25);}}\n.streak-longest{animation:stBreath 5.9s ease-in-out 2.2s infinite;}`;
 
   const legendY = gY + 7 * step + 22;
   const textAll = `Contribution StreakSample dataTOTAL CONTRIBUTIONS${total}last 12 monthsCURRENT STREAK${current.count} days${currentDates}LONGEST STREAK${longest.count} days${longestDates}LessMoreLongest streak`;
@@ -1003,7 +1069,7 @@ async function renderStreak(mode, theme) {
     </g>
     ${statBox(52, 'TOTAL CONTRIBUTIONS', `${total}`, 'last 12 months', theme.accentAlt)}
     ${statBox(120, 'CURRENT STREAK', `${current.count} days`, currentDates, theme.accentAlt)}
-    ${statBox(188, 'LONGEST STREAK', `${longest.count} days`, longestDates, theme.accent)}
+    ${statBox(188, 'LONGEST STREAK', `${longest.count} days`, longestDates, theme.accent, 'streak-longest')}
   `;
 
   return svgShell({
@@ -1023,10 +1089,12 @@ async function renderStreak(mode, theme) {
 async function renderProjectsHeading(mode, theme) {
   const W = 1280;
   const H = 76;
-  const extraCss = `.dot{animation:dPulse 10s ease-in-out infinite;}
-  @keyframes dPulse{0%{opacity:0.4;} 15%{opacity:1;} 85%{opacity:1;} 95%{opacity:0.4;} 100%{opacity:0.4;}}`;
+  const extraCss = `.ph-in{animation:phIn 1.4s ease-out 1 forwards;}
+  @keyframes phIn{0%{opacity:0.25;} 100%{opacity:1;}}
+  .dot{animation:dPulse 4.7s ease-in-out infinite;}
+  @keyframes dPulse{0%,100%{opacity:1;} 50%{opacity:0.65;}}`;
   const body = `
-    <g transform="translate(40, 29)">
+    <g class="ph-in" transform="translate(40, 29)">
       <rect class="dot" x="0" y="3" width="12" height="12" rx="3" fill="${theme.accentAlt}"/>
       <rect class="dot" x="16" y="3" width="12" height="12" rx="3" fill="${theme.accent}"/>
       <text x="42" y="15" font-size="16" font-weight="700" letter-spacing="0.08em" fill="${theme.text}">FEATURED PROJECTS</text>
@@ -1092,7 +1160,7 @@ async function renderProject(proj, idx, mode, theme) {
     const pillW = 62;
     topRightParts.push(`<g transform="translate(${rightCursor - pillW}, 30)">
       <rect x="0" y="0" width="${pillW}" height="22" rx="5" fill="${theme.squares[0]}" stroke="${theme.accentAlt}" stroke-width="1"/>
-      <circle cx="12" cy="11" r="3.2" fill="${theme.accentAlt}"/>
+      <circle class="live-dot" cx="12" cy="11" r="3.2" fill="${theme.accentAlt}"/>
       <text x="21" y="15" font-size="11" font-weight="700" fill="${theme.accentAlt}">LIVE</text>
     </g>`);
   }
@@ -1100,9 +1168,11 @@ async function renderProject(proj, idx, mode, theme) {
   const metaSuffix = pushedAt ? ` · ${pushedAt}` : '';
   const metaLabel = `${language}${metaSuffix}`;
 
-  const delay = (idx * 2).toFixed(1);
-  const extraCss = `.pc{animation:pIn 11s ease-in-out infinite;}
-  @keyframes pIn{0%{opacity:0.25;} ${delay}%{opacity:0.25;} ${(Number(delay) + 8).toFixed(1)}%{opacity:1;} 86%{opacity:1;} 95%{opacity:0.25;} 100%{opacity:0.25;}}`;
+  const delay = (idx * 0.14).toFixed(2);
+  const extraCss = `.pc{animation:pIn 1.5s ease-out ${delay}s 1 both;}
+  @keyframes pIn{0%{opacity:0.2;} 100%{opacity:1;}}
+  .live-dot{animation:livePulse 2.8s ease-in-out infinite;}
+  @keyframes livePulse{0%,100%{opacity:1;} 50%{opacity:0.32;}}`;
 
   const textAll = `${titleName}${descLines.join('')}${metaLabel}${(proj.tags || []).join('')}LIVE★${stars}↗`;
   const body = `
@@ -1139,14 +1209,17 @@ async function renderLink(link, idx, mode, theme) {
   const accent = idx % 2 === 0 ? theme.accentAlt : theme.accent;
   const label = truncate(link.label, 18);
   const handle = truncate(link.handle, 24);
-  const delay = (idx * 1.8).toFixed(1);
-  const extraCss = `.lk{animation:lIn 10s ease-in-out infinite;}
-  @keyframes lIn{0%{opacity:0.35;} ${delay}%{opacity:0.35;} ${(Number(delay) + 8).toFixed(1)}%{opacity:1;} 86%{opacity:1;} 95%{opacity:0.35;} 100%{opacity:0.35;}}`;
+  const delay = (idx * 0.12).toFixed(2);
+  const iconDelay = (idx * 0.7).toFixed(1);
+  const extraCss = `.lk{animation:lIn 1.4s ease-out ${delay}s 1 both;}
+  @keyframes lIn{0%{opacity:0.25;} 100%{opacity:1;}}
+  .lk-icon{animation:lkBreath 7.7s ease-in-out ${iconDelay}s infinite;}
+  @keyframes lkBreath{0%,100%{opacity:1;} 50%{opacity:0.75;}}`;
 
   const body = `
     <g class="lk">
       <rect x="18" y="18" width="48" height="48" rx="10" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
-      <g transform="translate(30, 30)">${renderIconSvg(link.icon, 24, accent)}</g>
+      <g class="lk-icon" transform="translate(30, 30)">${renderIconSvg(link.icon, 24, accent)}</g>
       <text x="80" y="38" font-size="15.5" font-weight="700" fill="${theme.text}">${esc(label)}</text>
       <text x="80" y="57" font-size="12" font-weight="400" fill="${theme.muted}">${esc(handle)}</text>
     </g>
@@ -1181,15 +1254,17 @@ async function renderFooter(mode, theme) {
   }).join('');
 
   const animRules = Array.from({ length: barCount }, (_, i) => {
-    const s = (4 + i * 1.0).toFixed(1);
-    const e = (4 + i * 1.0 + 2.5).toFixed(1);
-    return `.f${i}{animation:fBar_${i} 10s ease-in-out infinite;}
-    @keyframes fBar_${i}{0%{fill:${theme.squares[0]};opacity:0.6;} ${s}%{fill:${theme.squares[0]};opacity:0.6;} ${e}%{opacity:1;} 86%{opacity:1;} 95%{fill:${theme.squares[0]};opacity:0.6;} 100%{fill:${theme.squares[0]};opacity:0.6;}}`;
+    const s = (i * 3.0).toFixed(1);
+    const e = Math.min(100, i * 3.0 + 25).toFixed(1);
+    return `.f${i}{animation:fBar_${i} 1.8s ease-out 1 forwards;}
+    @keyframes fBar_${i}{0%{fill:${theme.squares[0]};opacity:0.6;} ${s}%{fill:${theme.squares[0]};opacity:0.6;} ${e}%{opacity:1;} 100%{opacity:1;}}`;
   }).join('\n');
 
   const extraCss = `
-    .done{animation:dShow 10s ease-in-out infinite;}
-    @keyframes dShow{0%{opacity:0;} 28%{opacity:0;} 36%{opacity:1;} 86%{opacity:1;} 95%{opacity:0;} 100%{opacity:0;}}
+    .done{animation:dShow 1.8s ease-out 1 forwards;}
+    @keyframes dShow{0%{opacity:0;} 60%{opacity:0;} 100%{opacity:1;}}
+    .term-cur{animation:termBlink 1.1s steps(2, start) infinite;}
+    @keyframes termBlink{0%,49%{opacity:1;} 50%,100%{opacity:0.15;}}
     ${animRules}
   `;
 
@@ -1198,6 +1273,7 @@ async function renderFooter(mode, theme) {
 
   const body = `
     <text x="40" y="54" font-size="16" font-weight="700" fill="${theme.text}">$ git push origin main</text>
+    <rect class="term-cur" x="258" y="40" width="9" height="17" rx="1.5" fill="${theme.accent}"${glowAttr}/>
     ${squares}
     <text class="done" x="${W - 40}" y="54" text-anchor="end" font-size="14.5" font-weight="700" fill="${theme.accentAlt}">${esc(rightText)}</text>
   `;

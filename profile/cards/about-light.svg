@@ -10,16 +10,18 @@
       * { animation: none !important; }
     }
     
-    .rail{stroke-dasharray:144;stroke-dashoffset:0;animation:railDraw 12s ease-in-out infinite;}
-    @keyframes railDraw{0%{stroke-dashoffset:144;} 22%{stroke-dashoffset:0;} 86%{stroke-dashoffset:0;} 95%{stroke-dashoffset:144;} 100%{stroke-dashoffset:144;}}
-    .c0{animation:cIn_0 12s ease-in-out infinite;}
-      @keyframes cIn_0{0%{opacity:0;transform:translateX(-10px);} 4.0%{opacity:0;transform:translateX(-10px);} 9.0%{opacity:1;transform:translateX(0);} 86%{opacity:1;transform:translateX(0);} 95%{opacity:0;} 100%{opacity:0;}}
-.c1{animation:cIn_1 12s ease-in-out infinite;}
-      @keyframes cIn_1{0%{opacity:0;transform:translateX(-10px);} 9.0%{opacity:0;transform:translateX(-10px);} 14.0%{opacity:1;transform:translateX(0);} 86%{opacity:1;transform:translateX(0);} 95%{opacity:0;} 100%{opacity:0;}}
-.c2{animation:cIn_2 12s ease-in-out infinite;}
-      @keyframes cIn_2{0%{opacity:0;transform:translateX(-10px);} 14.0%{opacity:0;transform:translateX(-10px);} 19.0%{opacity:1;transform:translateX(0);} 86%{opacity:1;transform:translateX(0);} 95%{opacity:0;} 100%{opacity:0;}}
-.c3{animation:cIn_3 12s ease-in-out infinite;}
-      @keyframes cIn_3{0%{opacity:0;transform:translateX(-10px);} 19.0%{opacity:0;transform:translateX(-10px);} 24.0%{opacity:1;transform:translateX(0);} 86%{opacity:1;transform:translateX(0);} 95%{opacity:0;} 100%{opacity:0;}}
+    .rail{stroke-dasharray:144;stroke-dashoffset:144;animation:railDraw 1.5s ease-out 1 forwards;}
+    @keyframes railDraw{0%{stroke-dashoffset:144;} 100%{stroke-dashoffset:0;}}
+    .head-glow{animation:headBreath 5.3s ease-in-out 1.8s infinite;}
+    @keyframes headBreath{0%,100%{opacity:1;filter:brightness(1);} 50%{opacity:0.78;filter:brightness(1.3);}}
+    .c0{animation:cIn_0 1.6s ease-out 1 forwards;}
+      @keyframes cIn_0{0%{opacity:0;transform:translateX(-10px);} 0.0%{opacity:0;transform:translateX(-10px);} 45.0%{opacity:1;transform:translateX(0);} 100%{opacity:1;transform:translateX(0);}}
+.c1{animation:cIn_1 1.6s ease-out 1 forwards;}
+      @keyframes cIn_1{0%{opacity:0;transform:translateX(-10px);} 15.0%{opacity:0;transform:translateX(-10px);} 60.0%{opacity:1;transform:translateX(0);} 100%{opacity:1;transform:translateX(0);}}
+.c2{animation:cIn_2 1.6s ease-out 1 forwards;}
+      @keyframes cIn_2{0%{opacity:0;transform:translateX(-10px);} 30.0%{opacity:0;transform:translateX(-10px);} 75.0%{opacity:1;transform:translateX(0);} 100%{opacity:1;transform:translateX(0);}}
+.c3{animation:cIn_3 1.6s ease-out 1 forwards;}
+      @keyframes cIn_3{0%{opacity:0;transform:translateX(-10px);} 45.0%{opacity:0;transform:translateX(-10px);} 90.0%{opacity:1;transform:translateX(0);} 100%{opacity:1;transform:translateX(0);}}
   
   </style>
   <rect x="0.75" y="0.75" width="1278.5" height="282.5" rx="14" fill="#F6FBF7" stroke="#D2E5D8" stroke-width="1.5"/>
@@ -30,9 +32,9 @@
   </g>
     <line class="rail" x1="58" y1="86" x2="58" y2="230" stroke="#D2E5D8" stroke-width="3" stroke-linecap="round"/>
     <g class="c0">
-        <rect x="51" y="79" width="14" height="14" rx="3" fill="#E85D04" stroke="#F6FBF7" stroke-width="2"/>
+        <rect class="head-glow" x="51" y="79" width="14" height="14" rx="3" fill="#E85D04" stroke="#F6FBF7" stroke-width="2"/>
         <text x="96" y="91" font-size="14" font-weight="700" fill="#E85D04">feba3c1</text>
-        <text x="190" y="91" font-size="13.5" font-weight="700" fill="#E85D04">(HEAD -&gt; main)</text>
+        <text class="head-glow" x="190" y="91" font-size="13.5" font-weight="700" fill="#E85D04">(HEAD -&gt; main)</text>
         <text x="330" y="91" font-size="15.5" font-weight="400" fill="#101A13">feat(natal): cartão pop-up 3D em papercraft</text>
         <text x="1236" y="91" text-anchor="end" font-size="13.5" font-weight="400" fill="#4E6656">2026-12</text>
       </g><g class="c1">

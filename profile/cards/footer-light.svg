@@ -10,61 +10,64 @@
       * { animation: none !important; }
     }
     
-    .done{animation:dShow 10s ease-in-out infinite;}
-    @keyframes dShow{0%{opacity:0;} 28%{opacity:0;} 36%{opacity:1;} 86%{opacity:1;} 95%{opacity:0;} 100%{opacity:0;}}
-    .f0{animation:fBar_0 10s ease-in-out infinite;}
-    @keyframes fBar_0{0%{fill:#E4EFE7;opacity:0.6;} 4.0%{fill:#E4EFE7;opacity:0.6;} 6.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f1{animation:fBar_1 10s ease-in-out infinite;}
-    @keyframes fBar_1{0%{fill:#E4EFE7;opacity:0.6;} 5.0%{fill:#E4EFE7;opacity:0.6;} 7.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f2{animation:fBar_2 10s ease-in-out infinite;}
-    @keyframes fBar_2{0%{fill:#E4EFE7;opacity:0.6;} 6.0%{fill:#E4EFE7;opacity:0.6;} 8.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f3{animation:fBar_3 10s ease-in-out infinite;}
-    @keyframes fBar_3{0%{fill:#E4EFE7;opacity:0.6;} 7.0%{fill:#E4EFE7;opacity:0.6;} 9.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f4{animation:fBar_4 10s ease-in-out infinite;}
-    @keyframes fBar_4{0%{fill:#E4EFE7;opacity:0.6;} 8.0%{fill:#E4EFE7;opacity:0.6;} 10.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f5{animation:fBar_5 10s ease-in-out infinite;}
-    @keyframes fBar_5{0%{fill:#E4EFE7;opacity:0.6;} 9.0%{fill:#E4EFE7;opacity:0.6;} 11.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f6{animation:fBar_6 10s ease-in-out infinite;}
-    @keyframes fBar_6{0%{fill:#E4EFE7;opacity:0.6;} 10.0%{fill:#E4EFE7;opacity:0.6;} 12.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f7{animation:fBar_7 10s ease-in-out infinite;}
-    @keyframes fBar_7{0%{fill:#E4EFE7;opacity:0.6;} 11.0%{fill:#E4EFE7;opacity:0.6;} 13.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f8{animation:fBar_8 10s ease-in-out infinite;}
-    @keyframes fBar_8{0%{fill:#E4EFE7;opacity:0.6;} 12.0%{fill:#E4EFE7;opacity:0.6;} 14.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f9{animation:fBar_9 10s ease-in-out infinite;}
-    @keyframes fBar_9{0%{fill:#E4EFE7;opacity:0.6;} 13.0%{fill:#E4EFE7;opacity:0.6;} 15.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f10{animation:fBar_10 10s ease-in-out infinite;}
-    @keyframes fBar_10{0%{fill:#E4EFE7;opacity:0.6;} 14.0%{fill:#E4EFE7;opacity:0.6;} 16.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f11{animation:fBar_11 10s ease-in-out infinite;}
-    @keyframes fBar_11{0%{fill:#E4EFE7;opacity:0.6;} 15.0%{fill:#E4EFE7;opacity:0.6;} 17.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f12{animation:fBar_12 10s ease-in-out infinite;}
-    @keyframes fBar_12{0%{fill:#E4EFE7;opacity:0.6;} 16.0%{fill:#E4EFE7;opacity:0.6;} 18.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f13{animation:fBar_13 10s ease-in-out infinite;}
-    @keyframes fBar_13{0%{fill:#E4EFE7;opacity:0.6;} 17.0%{fill:#E4EFE7;opacity:0.6;} 19.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f14{animation:fBar_14 10s ease-in-out infinite;}
-    @keyframes fBar_14{0%{fill:#E4EFE7;opacity:0.6;} 18.0%{fill:#E4EFE7;opacity:0.6;} 20.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f15{animation:fBar_15 10s ease-in-out infinite;}
-    @keyframes fBar_15{0%{fill:#E4EFE7;opacity:0.6;} 19.0%{fill:#E4EFE7;opacity:0.6;} 21.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f16{animation:fBar_16 10s ease-in-out infinite;}
-    @keyframes fBar_16{0%{fill:#E4EFE7;opacity:0.6;} 20.0%{fill:#E4EFE7;opacity:0.6;} 22.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f17{animation:fBar_17 10s ease-in-out infinite;}
-    @keyframes fBar_17{0%{fill:#E4EFE7;opacity:0.6;} 21.0%{fill:#E4EFE7;opacity:0.6;} 23.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f18{animation:fBar_18 10s ease-in-out infinite;}
-    @keyframes fBar_18{0%{fill:#E4EFE7;opacity:0.6;} 22.0%{fill:#E4EFE7;opacity:0.6;} 24.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f19{animation:fBar_19 10s ease-in-out infinite;}
-    @keyframes fBar_19{0%{fill:#E4EFE7;opacity:0.6;} 23.0%{fill:#E4EFE7;opacity:0.6;} 25.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f20{animation:fBar_20 10s ease-in-out infinite;}
-    @keyframes fBar_20{0%{fill:#E4EFE7;opacity:0.6;} 24.0%{fill:#E4EFE7;opacity:0.6;} 26.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f21{animation:fBar_21 10s ease-in-out infinite;}
-    @keyframes fBar_21{0%{fill:#E4EFE7;opacity:0.6;} 25.0%{fill:#E4EFE7;opacity:0.6;} 27.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f22{animation:fBar_22 10s ease-in-out infinite;}
-    @keyframes fBar_22{0%{fill:#E4EFE7;opacity:0.6;} 26.0%{fill:#E4EFE7;opacity:0.6;} 28.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
-.f23{animation:fBar_23 10s ease-in-out infinite;}
-    @keyframes fBar_23{0%{fill:#E4EFE7;opacity:0.6;} 27.0%{fill:#E4EFE7;opacity:0.6;} 29.5%{opacity:1;} 86%{opacity:1;} 95%{fill:#E4EFE7;opacity:0.6;} 100%{fill:#E4EFE7;opacity:0.6;}}
+    .done{animation:dShow 1.8s ease-out 1 forwards;}
+    @keyframes dShow{0%{opacity:0;} 60%{opacity:0;} 100%{opacity:1;}}
+    .term-cur{animation:termBlink 1.1s steps(2, start) infinite;}
+    @keyframes termBlink{0%,49%{opacity:1;} 50%,100%{opacity:0.15;}}
+    .f0{animation:fBar_0 1.8s ease-out 1 forwards;}
+    @keyframes fBar_0{0%{fill:#E4EFE7;opacity:0.6;} 0.0%{fill:#E4EFE7;opacity:0.6;} 25.0%{opacity:1;} 100%{opacity:1;}}
+.f1{animation:fBar_1 1.8s ease-out 1 forwards;}
+    @keyframes fBar_1{0%{fill:#E4EFE7;opacity:0.6;} 3.0%{fill:#E4EFE7;opacity:0.6;} 28.0%{opacity:1;} 100%{opacity:1;}}
+.f2{animation:fBar_2 1.8s ease-out 1 forwards;}
+    @keyframes fBar_2{0%{fill:#E4EFE7;opacity:0.6;} 6.0%{fill:#E4EFE7;opacity:0.6;} 31.0%{opacity:1;} 100%{opacity:1;}}
+.f3{animation:fBar_3 1.8s ease-out 1 forwards;}
+    @keyframes fBar_3{0%{fill:#E4EFE7;opacity:0.6;} 9.0%{fill:#E4EFE7;opacity:0.6;} 34.0%{opacity:1;} 100%{opacity:1;}}
+.f4{animation:fBar_4 1.8s ease-out 1 forwards;}
+    @keyframes fBar_4{0%{fill:#E4EFE7;opacity:0.6;} 12.0%{fill:#E4EFE7;opacity:0.6;} 37.0%{opacity:1;} 100%{opacity:1;}}
+.f5{animation:fBar_5 1.8s ease-out 1 forwards;}
+    @keyframes fBar_5{0%{fill:#E4EFE7;opacity:0.6;} 15.0%{fill:#E4EFE7;opacity:0.6;} 40.0%{opacity:1;} 100%{opacity:1;}}
+.f6{animation:fBar_6 1.8s ease-out 1 forwards;}
+    @keyframes fBar_6{0%{fill:#E4EFE7;opacity:0.6;} 18.0%{fill:#E4EFE7;opacity:0.6;} 43.0%{opacity:1;} 100%{opacity:1;}}
+.f7{animation:fBar_7 1.8s ease-out 1 forwards;}
+    @keyframes fBar_7{0%{fill:#E4EFE7;opacity:0.6;} 21.0%{fill:#E4EFE7;opacity:0.6;} 46.0%{opacity:1;} 100%{opacity:1;}}
+.f8{animation:fBar_8 1.8s ease-out 1 forwards;}
+    @keyframes fBar_8{0%{fill:#E4EFE7;opacity:0.6;} 24.0%{fill:#E4EFE7;opacity:0.6;} 49.0%{opacity:1;} 100%{opacity:1;}}
+.f9{animation:fBar_9 1.8s ease-out 1 forwards;}
+    @keyframes fBar_9{0%{fill:#E4EFE7;opacity:0.6;} 27.0%{fill:#E4EFE7;opacity:0.6;} 52.0%{opacity:1;} 100%{opacity:1;}}
+.f10{animation:fBar_10 1.8s ease-out 1 forwards;}
+    @keyframes fBar_10{0%{fill:#E4EFE7;opacity:0.6;} 30.0%{fill:#E4EFE7;opacity:0.6;} 55.0%{opacity:1;} 100%{opacity:1;}}
+.f11{animation:fBar_11 1.8s ease-out 1 forwards;}
+    @keyframes fBar_11{0%{fill:#E4EFE7;opacity:0.6;} 33.0%{fill:#E4EFE7;opacity:0.6;} 58.0%{opacity:1;} 100%{opacity:1;}}
+.f12{animation:fBar_12 1.8s ease-out 1 forwards;}
+    @keyframes fBar_12{0%{fill:#E4EFE7;opacity:0.6;} 36.0%{fill:#E4EFE7;opacity:0.6;} 61.0%{opacity:1;} 100%{opacity:1;}}
+.f13{animation:fBar_13 1.8s ease-out 1 forwards;}
+    @keyframes fBar_13{0%{fill:#E4EFE7;opacity:0.6;} 39.0%{fill:#E4EFE7;opacity:0.6;} 64.0%{opacity:1;} 100%{opacity:1;}}
+.f14{animation:fBar_14 1.8s ease-out 1 forwards;}
+    @keyframes fBar_14{0%{fill:#E4EFE7;opacity:0.6;} 42.0%{fill:#E4EFE7;opacity:0.6;} 67.0%{opacity:1;} 100%{opacity:1;}}
+.f15{animation:fBar_15 1.8s ease-out 1 forwards;}
+    @keyframes fBar_15{0%{fill:#E4EFE7;opacity:0.6;} 45.0%{fill:#E4EFE7;opacity:0.6;} 70.0%{opacity:1;} 100%{opacity:1;}}
+.f16{animation:fBar_16 1.8s ease-out 1 forwards;}
+    @keyframes fBar_16{0%{fill:#E4EFE7;opacity:0.6;} 48.0%{fill:#E4EFE7;opacity:0.6;} 73.0%{opacity:1;} 100%{opacity:1;}}
+.f17{animation:fBar_17 1.8s ease-out 1 forwards;}
+    @keyframes fBar_17{0%{fill:#E4EFE7;opacity:0.6;} 51.0%{fill:#E4EFE7;opacity:0.6;} 76.0%{opacity:1;} 100%{opacity:1;}}
+.f18{animation:fBar_18 1.8s ease-out 1 forwards;}
+    @keyframes fBar_18{0%{fill:#E4EFE7;opacity:0.6;} 54.0%{fill:#E4EFE7;opacity:0.6;} 79.0%{opacity:1;} 100%{opacity:1;}}
+.f19{animation:fBar_19 1.8s ease-out 1 forwards;}
+    @keyframes fBar_19{0%{fill:#E4EFE7;opacity:0.6;} 57.0%{fill:#E4EFE7;opacity:0.6;} 82.0%{opacity:1;} 100%{opacity:1;}}
+.f20{animation:fBar_20 1.8s ease-out 1 forwards;}
+    @keyframes fBar_20{0%{fill:#E4EFE7;opacity:0.6;} 60.0%{fill:#E4EFE7;opacity:0.6;} 85.0%{opacity:1;} 100%{opacity:1;}}
+.f21{animation:fBar_21 1.8s ease-out 1 forwards;}
+    @keyframes fBar_21{0%{fill:#E4EFE7;opacity:0.6;} 63.0%{fill:#E4EFE7;opacity:0.6;} 88.0%{opacity:1;} 100%{opacity:1;}}
+.f22{animation:fBar_22 1.8s ease-out 1 forwards;}
+    @keyframes fBar_22{0%{fill:#E4EFE7;opacity:0.6;} 66.0%{fill:#E4EFE7;opacity:0.6;} 91.0%{opacity:1;} 100%{opacity:1;}}
+.f23{animation:fBar_23 1.8s ease-out 1 forwards;}
+    @keyframes fBar_23{0%{fill:#E4EFE7;opacity:0.6;} 69.0%{fill:#E4EFE7;opacity:0.6;} 94.0%{opacity:1;} 100%{opacity:1;}}
   
   </style>
   <rect x="0.75" y="0.75" width="1278.5" height="94.5" rx="14" fill="#F6FBF7" stroke="#D2E5D8" stroke-width="1.5"/>
   
     <text x="40" y="54" font-size="16" font-weight="700" fill="#101A13">$ git push origin main</text>
+    <rect class="term-cur" x="258" y="40" width="9" height="17" rx="1.5" fill="#E85D04"/>
     <rect class="f0" x="330" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f1" x="351" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f2" x="372" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f3" x="393" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f4" x="414" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f5" x="435" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f6" x="456" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f7" x="477" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f8" x="498" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f9" x="519" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f10" x="540" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f11" x="561" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f12" x="582" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f13" x="603" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f14" x="624" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f15" x="645" y="39" width="16" height="18" rx="3.5" fill="#16A34A"/><rect class="f16" x="666" y="39" width="16" height="18" rx="3.5" fill="#E85D04"/><rect class="f17" x="687" y="39" width="16" height="18" rx="3.5" fill="#E85D04"/><rect class="f18" x="708" y="39" width="16" height="18" rx="3.5" fill="#E85D04"/><rect class="f19" x="729" y="39" width="16" height="18" rx="3.5" fill="#E85D04"/><rect class="f20" x="750" y="39" width="16" height="18" rx="3.5" fill="#E85D04"/><rect class="f21" x="771" y="39" width="16" height="18" rx="3.5" fill="#E85D04"/><rect class="f22" x="792" y="39" width="16" height="18" rx="3.5" fill="#E85D04"/><rect class="f23" x="813" y="39" width="16" height="18" rx="3.5" fill="#E85D04"/>
     <text class="done" x="1240" y="54" text-anchor="end" font-size="14.5" font-weight="700" fill="#16A34A">Everything up-to-date · 2026-12-21</text>
   
