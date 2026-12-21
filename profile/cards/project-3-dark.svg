@@ -30,7 +30,7 @@
       <text x="32" y="80" font-size="14" fill="#8BA696">OctoMind: portfólio dinâmico conectado à API do</text><text x="32" y="104" font-size="14" fill="#8BA696">GitHub.</text>
       <g transform="translate(598, 160)">
         <text x="0" y="0" text-anchor="end" font-size="12.5" font-weight="700" fill="#F2FAF4">TypeScript · 2026-05</text>
-        <circle cx="-166" cy="-4" r="5" fill="#3178C6"/>
+        <circle cx="-166" cy="-4" r="5" fill="#3178c6"/>
       </g>
       <g transform="translate(32, 144)">
         <rect x="0" y="0" width="90.2" height="24" rx="5" fill="#152019" stroke="#1E2E24" stroke-width="1"/>
