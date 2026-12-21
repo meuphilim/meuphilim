@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="320" viewBox="0 0 630 320" role="img" aria-label="GitHub Stats">
+  <title>GitHub Stats</title>
+  <desc>Commits: 412, PRs: 28, Issues: 14, Stars: 0, Repos: 24</desc>
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAg0ABAAAAAAD+QAAAfXAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGi4bHhxaBmA/U1RBVEwAgSwRCAqSRI53C0AAATYCJAN8BCAFhCYHIAwHG78Mo6KEj7LJ/urADoaPN0QF2DRtxCbU9OpFT4TfwNfe1QnDcbi4I5ywNlUcfNKcs+DxW6t+Uj1Qye4eEqoBVMfGVtme5w/QCECHwhAqQRfvZr/AiXgd0RDBawTS4NYmhYCHQsUmPBGzPzElqG57X5NwFEETR0EU0HvgiYQScRr11/9ljYXzHxZgct2t4kvoQqTjJJ9vrdX5dx6PkMxDJ/JI3eLunM7umQ2mnqheKU1MEtEiIREqIRFS5BFyYqlt5I006tAeNbreJkHAGEiqKkSNRw6GcRNsspVUZKqdRFFg5t9FtFDeKKxRAP4DeMRsZyc+v7uyMzxsArKFPd3WTTMjCe2lNvN1WEOkZxQA9fwqTW9zV5Se+CUV6HUvB+AcOwfkADQOAyiiQ0Zx6NkZgAcWm+3+NIt1g1AvJrp/fUIn/QqLS0xTq1cwXSLL+52l8owI+HemVDQJQSNXCCQUk9OQ1eGDvgS2n8lrRuQQDw0qQ2I3OF+qG5haP1UBhTMhuQRFsDglFQ1TZhNYTA7xRliZj6xraj8hf7/43Gc+9qhVr1PIZdJj1iXiBETKk0michEOkpVJ9CM88uy8WwOKVoGSM2UikZKtqPnoCFypjwQZwcfG46S4boEvnDUx1xZN2KTVUydmT8zcMG0q/6gxnzc2b/60aWMXSv9RQg6ffOQ+YFlbKdGkfGTEk33v4sFkHFPHKz5EpMxMw0706zJp/ek+HACNtXypJ/ce/nZ2mF2SkNtKB0p6d7Sj8rZL3O1+YXznm21+boKa2LpkO6MgYuVBYhm1xuC9xw0FBWKRi17JeFfWeke8oBJjKhNh1L78A4yF1ZN5zqGPRN028NEtdY3ZFqGgiF+zBztz5YhMGo+WPsuLdHpN1eGrswlXsNVnO7mqhdxaWY+Vm8WSza29HQcJJg8qb1xjbYYBFK4+bDfMFG/dQr+5emEC+WoApbe4tZmVi6pe9TbOg4m0DY5pQs6FT4d3BerMYfuKQ3OqCkRbdMtL8s3KTtJRLT1a0vXC8Vvg1Sc5YJ+IgnJaqxUxLmNyzS/j4vUgKJXd7v77tHYQudOF1HutVO/wNKhZ6dHltX0PCe95og3effokklnBSflQpzMNrJatTXVrqTJuYuxDpGnCOZwaK+LmCbKDcxg2iw1jc+zEItYZNbNFHNL8Wf+fxV+t/J3g+/AXVzVaCw7SxtWMrrk9J8zh32L4N/gceD/8wlUlrIydphvvno6d3OlJ9Z5eJR7A8AeJKmiip6G3ZDcJmhHUZHhCPXDtYmRXbGe2FRoyZop6qrpch4ygmsL0OaX06Gp8d3xnZioyZB2vYfD92jab8oZqifwJOrlNo4j4l9b4FjMT3EwhPrvI7LAMpsZ6coSdUJHHST/ql3lBWzJijjiRNL9KebkqzghKHkHPxU7CzkMRXimIM8tV+Dc2Ci3mHDbfijgCXvLhg5IjLxQ+XKoceJh8ff7uGkJjJ2I0giTwE/EEqCNVIkzM6ImjJqZEUM4ie/l8RGZZMiptteWN1FJ0u+OQOWswCOadH4u4flf5KuX5UoWouP9G0u8mo5MttsZcpKh47I37xWVBGmkwzPZhhMaYJF7DiDO4Ebztx8nrWl1339iGww1BlSZI3Hd7SyM/1Hvo2hbgK4vunSKtUaFGxgaDvU/sLqnCrJ7Rq/hL93d27zrlwKXpSw8Iu3c3lDpQ1ali60YdbzcxRca96EdPIJy7jn71OZ7gUP0scXyzOe8q74GOSL7FnDOiHg9hptrwF3aWniO6pNUzCePSuUpXIHX8L/hTXIOVH9VFVBC9i0jCrvpwToZTXcLeH6Rq7VtdBw+/mlyb25BwuX2lKCfNNkIShzBwU59UxR86sC9GrWU3Zr2eYD1ZhXIgmfBtOad1zkWdi95qvbUFx85tgSpW5me4uBAjTIiOJmJCnFucAVUcKxEm1m6xm9gSMUYXXwZSNfwj1IJ+hN/aYy8cdB46hJ1+aQKi/KP/PXrK0dctnF2/gIfA4ief/qhZldgCQjxsEMBpKdSMtJPDjLlR0tHx0Oedjbbg2DOc9+w562T13dJXrhGuBlWkK4g5ZbO7cnR3E0VO6FcEtVpW0XeBjkf9vc7xkWynWq/iz2r6Lh2ZM5BdVHLIRMQKOqdzUmeImYadCbJr3jh8SZ/mOfh0/jzZNS+eeQ/jvfhUnt27fEvcpWk47yE19Th9C7TnO4/E6GeYvMeJ9Ii5Hlme3HsKHyjM3HNm8P6gytJ7e3rulV6/DGIpbACowsKpzwNhOsB5ANVKtnEiujFqWPH0V700sdn2Wz1Ivgzg25vXXsj3+vD1n/+yZZdmJF9vhTgAdjYybk166NqUsZf52kWahPTZQXP44IUZppmUCDq9F/sdOA4fxkFCBQ8ciMCKUYzgOkx/p1EAvgqwyBnqHqrmSw755668D5Y+Ai/9hjgx39Nxqu5lXLDTsXGFlZi4irmo2KrletMIjJk5oxqHRyZhavuck1kHGpoaWDyXGay6irwETkVJ2Qw3zgy7NlYFb5pPE69Jw66priCO0zatArXdUNrzUnp6oqsbNN0jgzIrrNzOmqKZTzx+RorNUxa1y0JzJiNn3i36BW4SOeRBbWBVbzlP5aNmOSt/y+1AsjxOPmPqjVvojvklFc/2syZp5et3Pl0KC9WVsVxB4hD5P6jMRNunYRcHAAAA) format('woff2');}
+    svg { font-family: 'JetBrains Mono', monospace; }
+    text { font-family: 'JetBrains Mono', monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+    .b0_0{animation:drop_0_0 11s ease-out infinite;}
+        @keyframes drop_0_0{0%{opacity:0;transform:translateY(-28px);} 2.0%{opacity:0;transform:translateY(-28px);} 5.5%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b0_1{animation:drop_0_1 11s ease-out infinite;}
+        @keyframes drop_0_1{0%{opacity:0;transform:translateY(-28px);} 3.1%{opacity:0;transform:translateY(-28px);} 6.6%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b0_2{animation:drop_0_2 11s ease-out infinite;}
+        @keyframes drop_0_2{0%{opacity:0;transform:translateY(-28px);} 4.2%{opacity:0;transform:translateY(-28px);} 7.7%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b0_3{animation:drop_0_3 11s ease-out infinite;}
+        @keyframes drop_0_3{0%{opacity:0;transform:translateY(-28px);} 5.3%{opacity:0;transform:translateY(-28px);} 8.8%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b0_4{animation:drop_0_4 11s ease-out infinite;}
+        @keyframes drop_0_4{0%{opacity:0;transform:translateY(-28px);} 6.4%{opacity:0;transform:translateY(-28px);} 9.9%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b0_5{animation:drop_0_5 11s ease-out infinite;}
+        @keyframes drop_0_5{0%{opacity:0;transform:translateY(-28px);} 7.5%{opacity:0;transform:translateY(-28px);} 11.0%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b0_6{animation:drop_0_6 11s ease-out infinite;}
+        @keyframes drop_0_6{0%{opacity:0;transform:translateY(-28px);} 8.6%{opacity:0;transform:translateY(-28px);} 12.1%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b0_7{animation:drop_0_7 11s ease-out infinite;}
+        @keyframes drop_0_7{0%{opacity:0;transform:translateY(-28px);} 9.7%{opacity:0;transform:translateY(-28px);} 13.2%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.v0{animation:vPop_0 11s ease-in-out infinite;}
+      @keyframes vPop_0{0%{opacity:0;} 10.0%{opacity:0;} 14.0%{opacity:1;} 86%{opacity:1;} 95%{opacity:0;} 100%{opacity:0;}}
+.b1_0{animation:drop_1_0 11s ease-out infinite;}
+        @keyframes drop_1_0{0%{opacity:0;transform:translateY(-28px);} 4.0%{opacity:0;transform:translateY(-28px);} 7.5%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b1_1{animation:drop_1_1 11s ease-out infinite;}
+        @keyframes drop_1_1{0%{opacity:0;transform:translateY(-28px);} 5.1%{opacity:0;transform:translateY(-28px);} 8.6%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b1_2{animation:drop_1_2 11s ease-out infinite;}
+        @keyframes drop_1_2{0%{opacity:0;transform:translateY(-28px);} 6.2%{opacity:0;transform:translateY(-28px);} 9.7%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b1_3{animation:drop_1_3 11s ease-out infinite;}
+        @keyframes drop_1_3{0%{opacity:0;transform:translateY(-28px);} 7.3%{opacity:0;transform:translateY(-28px);} 10.8%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.v1{animation:vPop_1 11s ease-in-out infinite;}
+      @keyframes vPop_1{0%{opacity:0;} 12.0%{opacity:0;} 16.0%{opacity:1;} 86%{opacity:1;} 95%{opacity:0;} 100%{opacity:0;}}
+.b2_0{animation:drop_2_0 11s ease-out infinite;}
+        @keyframes drop_2_0{0%{opacity:0;transform:translateY(-28px);} 6.0%{opacity:0;transform:translateY(-28px);} 9.5%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b2_1{animation:drop_2_1 11s ease-out infinite;}
+        @keyframes drop_2_1{0%{opacity:0;transform:translateY(-28px);} 7.1%{opacity:0;transform:translateY(-28px);} 10.6%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b2_2{animation:drop_2_2 11s ease-out infinite;}
+        @keyframes drop_2_2{0%{opacity:0;transform:translateY(-28px);} 8.2%{opacity:0;transform:translateY(-28px);} 11.7%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b2_3{animation:drop_2_3 11s ease-out infinite;}
+        @keyframes drop_2_3{0%{opacity:0;transform:translateY(-28px);} 9.3%{opacity:0;transform:translateY(-28px);} 12.8%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.v2{animation:vPop_2 11s ease-in-out infinite;}
+      @keyframes vPop_2{0%{opacity:0;} 14.0%{opacity:0;} 18.0%{opacity:1;} 86%{opacity:1;} 95%{opacity:0;} 100%{opacity:0;}}
+.b3_0{animation:drop_3_0 11s ease-out infinite;}
+        @keyframes drop_3_0{0%{opacity:0;transform:translateY(-28px);} 8.0%{opacity:0;transform:translateY(-28px);} 11.5%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.v3{animation:vPop_3 11s ease-in-out infinite;}
+      @keyframes vPop_3{0%{opacity:0;} 16.0%{opacity:0;} 20.0%{opacity:1;} 86%{opacity:1;} 95%{opacity:0;} 100%{opacity:0;}}
+.b4_0{animation:drop_4_0 11s ease-out infinite;}
+        @keyframes drop_4_0{0%{opacity:0;transform:translateY(-28px);} 10.0%{opacity:0;transform:translateY(-28px);} 13.5%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b4_1{animation:drop_4_1 11s ease-out infinite;}
+        @keyframes drop_4_1{0%{opacity:0;transform:translateY(-28px);} 11.1%{opacity:0;transform:translateY(-28px);} 14.6%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b4_2{animation:drop_4_2 11s ease-out infinite;}
+        @keyframes drop_4_2{0%{opacity:0;transform:translateY(-28px);} 12.2%{opacity:0;transform:translateY(-28px);} 15.7%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.b4_3{animation:drop_4_3 11s ease-out infinite;}
+        @keyframes drop_4_3{0%{opacity:0;transform:translateY(-28px);} 13.3%{opacity:0;transform:translateY(-28px);} 16.8%{opacity:1;transform:translateY(0);} 86%{opacity:1;transform:translateY(0);} 95%{opacity:0;} 100%{opacity:0;}}
+.v4{animation:vPop_4 11s ease-in-out infinite;}
+      @keyframes vPop_4{0%{opacity:0;} 18.0%{opacity:0;} 22.0%{opacity:1;} 86%{opacity:1;} 95%{opacity:0;} 100%{opacity:0;}}
+  </style>
+  <rect x="0.75" y="0.75" width="628.5" height="318.5" rx="14" fill="#0A0F0C" stroke="#1E2E24" stroke-width="1.5"/>
+  
+    <g transform="translate(32, 28)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#39FF14"/>
+    <text x="18" y="12" font-size="13" font-weight="700" letter-spacing="0.06em" fill="#8BA696">Stats (log scale)</text>
+  </g>
+    <g transform="translate(506, 22)">
+    <rect x="0" y="0" width="96" height="22" rx="5" fill="#152019" stroke="#1E2E24" stroke-width="1"/>
+    <circle cx="11" cy="11" r="3" fill="#FF6B00"/>
+    <text x="20" y="15" font-size="10.5" font-weight="700" fill="#8BA696">Sample data</text>
+  </g>
+    <line x1="40" y1="266" x2="590" y2="266" stroke="#1E2E24" stroke-width="1.5"/>
+    <g>
+        <rect class="b0_0" x="68" y="245" width="70" height="17" rx="4" fill="#134D22" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b0_1" x="68" y="224" width="70" height="17" rx="4" fill="#134D22" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b0_2" x="68" y="203" width="70" height="17" rx="4" fill="#134D22" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b0_3" x="68" y="182" width="70" height="17" rx="4" fill="#22B81E" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b0_4" x="68" y="161" width="70" height="17" rx="4" fill="#22B81E" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b0_5" x="68" y="140" width="70" height="17" rx="4" fill="#22B81E" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b0_6" x="68" y="119" width="70" height="17" rx="4" fill="#39FF14" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b0_7" x="68" y="98" width="70" height="17" rx="4" fill="#39FF14" stroke="#0A0F0C" stroke-width="0.5" filter="url(#glow)"/>
+        <text class="v0" x="103" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#F2FAF4">412</text>
+        <text x="103" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8BA696">Commits</text>
+      </g><g>
+        <rect class="b1_0" x="166" y="245" width="70" height="17" rx="4" fill="#39FF14" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b1_1" x="166" y="224" width="70" height="17" rx="4" fill="#FF6B00" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b1_2" x="166" y="203" width="70" height="17" rx="4" fill="#39FF14" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b1_3" x="166" y="182" width="70" height="17" rx="4" fill="#FF6B00" stroke="#0A0F0C" stroke-width="0.5" filter="url(#glow)"/>
+        <text class="v1" x="201" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#F2FAF4">28</text>
+        <text x="201" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8BA696">PRs</text>
+      </g><g>
+        <rect class="b2_0" x="264" y="245" width="70" height="17" rx="4" fill="#134D22" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b2_1" x="264" y="224" width="70" height="17" rx="4" fill="#134D22" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b2_2" x="264" y="203" width="70" height="17" rx="4" fill="#22B81E" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b2_3" x="264" y="182" width="70" height="17" rx="4" fill="#39FF14" stroke="#0A0F0C" stroke-width="0.5" filter="url(#glow)"/>
+        <text class="v2" x="299" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#F2FAF4">14</text>
+        <text x="299" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8BA696">Issues</text>
+      </g><g>
+        <rect class="b3_0" x="362" y="245" width="70" height="17" rx="4" fill="#152019" stroke="#0A0F0C" stroke-width="0.5"/>
+        <text class="v3" x="397" y="235" text-anchor="middle" font-size="16" font-weight="700" fill="#F2FAF4">0</text>
+        <text x="397" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8BA696">Stars</text>
+      </g><g>
+        <rect class="b4_0" x="460" y="245" width="70" height="17" rx="4" fill="#134D22" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b4_1" x="460" y="224" width="70" height="17" rx="4" fill="#134D22" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b4_2" x="460" y="203" width="70" height="17" rx="4" fill="#22B81E" stroke="#0A0F0C" stroke-width="0.5"/><rect class="b4_3" x="460" y="182" width="70" height="17" rx="4" fill="#39FF14" stroke="#0A0F0C" stroke-width="0.5" filter="url(#glow)"/>
+        <text class="v4" x="495" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#F2FAF4">24</text>
+        <text x="495" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8BA696">Repos</text>
+      </g>
+  
+</svg>

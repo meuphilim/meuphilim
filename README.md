@@ -1,41 +1,95 @@
 <div align="center">
-  
-Transformando ideias
-em experiências digitais
----
 
-Domínio técnico e experiência prática nas principais tecnologias do mercado.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
+  <img alt="PHILIM — Desenvolvedor Full Stack &amp; Empreendedor Criativo" src="profile/cards/header-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
+  <img alt="About — git log graph" src="profile/cards/about-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
+  <img alt="Stack &amp; Tools" src="profile/cards/stack-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
+  <img alt="GitHub Stats" src="profile/cards/stats-light.svg" width="49%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
+  <img alt="Top Languages" src="profile/cards/languages-light.svg" width="49%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
+  <img alt="Contribution Streak" src="profile/cards/streak-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg">
+  <img alt="Featured Projects" src="profile/cards/projects-heading-light.svg" width="100%">
+</picture>
+
+<a href="https://github.com/meuphilim/HomePage-chc.adv.br"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
+  <img alt="HomePage-chc.adv.br" src="profile/cards/project-1-light.svg" width="49%">
+</picture></a>
+<a href="https://github.com/meuphilim/Cartao-de-Natal"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
+  <img alt="Cartao-de-Natal" src="profile/cards/project-2-light.svg" width="49%">
+</picture></a>
+
+<a href="https://github.com/meuphilim/Portifolio"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
+  <img alt="Portifolio" src="profile/cards/project-3-light.svg" width="49%">
+</picture></a>
+<a href="https://github.com/meuphilim/spec-driven-agent"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
+  <img alt="spec-driven-agent" src="profile/cards/project-4-light.svg" width="49%">
+</picture></a>
+
+<a href="https://instagram.com/meuphilim"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
+  <img alt="Instagram" src="profile/cards/link-1-light.svg" width="23%">
+</picture></a>
+<a href="https://github.com/meuphilim"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
+  <img alt="GitHub" src="profile/cards/link-2-light.svg" width="23%">
+</picture></a>
+<a href="https://linkedin.com/in/meuphilim"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg">
+  <img alt="LinkedIn" src="profile/cards/link-3-light.svg" width="23%">
+</picture></a>
+<a href="mailto:meuphilim@gmail.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg">
+  <img alt="Email" src="profile/cards/link-4-light.svg" width="23%">
+</picture></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
+  <img alt="git push origin main — Everything up-to-date" src="profile/cards/footer-light.svg" width="100%">
+</picture>
 
 </div>
-<table>
-<tr>
-<td width="50%" valign="top">
 
-**💼 Desenvolvedor Full Stack & Empreendedor Criativo**  
-**📍 Bonito - MS, Brasil**  
-**🚀 Foco em:** JavaScript, Node.js, Automação com IA  
-**📫 Contato:** meuphilim@gmail.com | [LinkedIn](https://linkedin.com/in/meuphilim)
+<details>
+<summary>⚡ Versão em texto, demos ao vivo &amp; contatos (Acessibilidade / SEO)</summary>
 
-Sou uma pessoa movida por ideias, tecnologia e propósito. Curioso por natureza, adoro transformar problemas em soluções inteligentes — de sistemas de agendamento a plataformas de pagamentos locais. Atualmente também atuo como gestor da Bonito Ecoexpedições, uma operadora de transporte privativo na capital do ecoturismo 💚🌿
+### PHILIM — Desenvolvedor Full Stack & Empreendedor Criativo
+📍 **Bonito - MS, Brasil** (UTC-4) · ⚡ **OnMax · Bonito Ecoexpedições**
 
-<br />
+**Stack:** JavaScript · TypeScript · Node.js · Next.js · React · Tailwind CSS · HTML5 · CSS3 · Firebase · Supabase · Vercel · Git · GitHub · Python · PostgreSQL · Figma
 
-</td>
-<td width="50%" align="center" valign="top">
-<br />
-<br />
-<br />
+**Projetos em destaque:**
+- **[HomePage-chc.adv.br](https://github.com/meuphilim/HomePage-chc.adv.br)** (TypeScript) · [Live Demo](https://meuphilim.github.io/HomePage-chc.adv.br/) — Plataforma institucional e acadêmica do Dr. Cláudio Henrique de Castro.
+- **[Cartao-de-Natal](https://github.com/meuphilim/Cartao-de-Natal)** (JavaScript) · [Live Demo](https://meuphilim.github.io/Cartao-de-Natal/) — Cartão de Natal interativo em papercraft pop-up 3D no navegador.
+- **[Portifolio](https://github.com/meuphilim/Portifolio)** (TypeScript) · [Live Demo](https://meuphilim.github.io/Portifolio/) — OctoMind: portfólio dinâmico conectado à API do GitHub.
+- **[spec-driven-agent](https://github.com/meuphilim/spec-driven-agent)** (JavaScript) · [Live Demo](https://sdd-agent.vercel.app/) — Framework orientado por especificações para agentes de IA e LLM.
 
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=meuphilim&hide_progress=false&layout=compact&theme=dark)
+**Contato &amp; Redes:** [Instagram (@meuphilim)](https://instagram.com/meuphilim) · [GitHub (meuphilim)](https://github.com/meuphilim) · [LinkedIn (/in/meuphilim)](https://linkedin.com/in/meuphilim) · [Email (meuphilim@gmail.com)](mailto:meuphilim@gmail.com)
 
-</td>
-</tr>
-</table>
-
----
-
-<div align="center">
-  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/meuphilim)  [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:meuphilim@gmail.com)  [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://meuphilim.github.io/Portifolio/)
-
-</div>
+</details>
